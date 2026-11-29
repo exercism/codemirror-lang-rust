@@ -37,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exercism/lang-rust.git"
+    "url": "git+https://github.com/exercism/codemirror-lang-rust.git"
   },
   "files": [
     "dist",
@@ -45,9 +45,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "homepage": "https://github.com/exercism/lang-rust#readme",
+  "homepage": "https://github.com/exercism/codemirror-lang-rust#readme",
   "bugs": {
-    "url": "https://github.com/exercism/lang-rust/issues"
+    "url": "https://github.com/exercism/codemirror-lang-rust/issues"
   },
   "publishConfig": {
     "access": "public"
