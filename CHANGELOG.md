@@ -1,3 +1,9 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-rust`. It adds completion of keywords, `std` names,
+macros, snippets and the names in scope, and of members after a `.` or `::`.
+
 ## 6.0.2 (2025-06-19)
 
 ### Bug fixes
