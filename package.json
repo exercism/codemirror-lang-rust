@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-rust",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rust language support for the CodeMirror code editor",
   "scripts": {
     "test": "cm-runtests",
