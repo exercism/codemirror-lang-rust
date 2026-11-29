@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-rust",
-  "version": "6.0.2",
+  "version": "1.0.0",
   "description": "Rust language support for the CodeMirror code editor",
   "scripts": {
     "test": "cm-runtests",
@@ -37,6 +37,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/codemirror/lang-rust.git"
+    "url": "git+https://github.com/exercism/lang-rust.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/exercism/lang-rust#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lang-rust/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

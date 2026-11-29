@@ -44,7 +44,13 @@ The fork adds autocompletion:
 
 Completion offers nothing inside strings and comments, or where you declare a new name.
 
-Build with `npm run prepare`, then run the tests with `npm test`.
+To use it, install it from npm:
+
+```
+npm install @exercism/codemirror-lang-rust
+```
+
+To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the package.
 
 ## Usage
 
