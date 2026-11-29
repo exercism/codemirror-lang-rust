@@ -1,5 +1,5 @@
 {
-  "name": "@codemirror/lang-rust",
+  "name": "@exercism/codemirror-lang-rust",
   "version": "6.0.2",
   "description": "Rust language support for the CodeMirror code editor",
   "scripts": {
@@ -26,7 +26,10 @@
   "sideEffects": false,
   "license": "MIT",
   "dependencies": {
+    "@codemirror/autocomplete": "^6.0.0",
     "@codemirror/language": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@lezer/common": "^1.0.0",
     "@lezer/rust": "^1.0.0"
   },
   "devDependencies": {

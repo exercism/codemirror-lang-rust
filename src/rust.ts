@@ -1,5 +1,6 @@
 import {parser} from "@lezer/rust"
 import {continuedIndent, indentNodeProp, foldNodeProp, foldInside, LRLanguage, LanguageSupport} from "@codemirror/language"
+import {localCompletionSource, keywordCompletionSource} from "./complete"
 
 /// A syntax provider based on the [Lezer Rust
 /// parser](https://code.haverbeke.berlin/lezer/rust), extended with
@@ -28,7 +29,14 @@ export const rustLanguage = LRLanguage.define({
   }
 })
 
-/// Rust language support
+/// Rust language support. Includes [snippet](#lang-rust.snippets),
+/// keyword and local name completion.
 export function rust() {
-  return new LanguageSupport(rustLanguage)
+  return new LanguageSupport(rustLanguage, [
+    rustLanguage.data.of({autocomplete: keywordCompletionSource}),
+    rustLanguage.data.of({autocomplete: localCompletionSource})
+  ])
 }
+
+export {snippets} from "./snippets"
+export {localCompletionSource, keywordCompletionSource, builtins, macros, commonMethods} from "./complete"
