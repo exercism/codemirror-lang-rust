@@ -1,9 +1,11 @@
 import {NodeWeakMap, SyntaxNode} from "@lezer/common"
 import {syntaxTree} from "@codemirror/language"
 import {Completion, CompletionContext, CompletionResult, CompletionSource,
-        completeFromList, snippetCompletion as snip} from "@codemirror/autocomplete"
+        snippetCompletion as snip} from "@codemirror/autocomplete"
 import {Text} from "@codemirror/state"
 import {snippets} from "./snippets"
+import {completeWords} from "./complete-words"
+import {onlyAtCursor} from "./typed-word"
 
 const kw = (type: string, detail?: string) => (label: string): Completion =>
   detail ? {label, type, detail} : {label, type}
@@ -359,10 +361,11 @@ export const localCompletionSource: CompletionSource = (context): CompletionResu
       if (def.from <= context.pos && def.to >= context.pos)
         options.push({label: def.label, type: def.type})
   }
+  options = options.filter(o => !onlyAtCursor(context, o.label))
   return {from, options: dedupe(options), validFor: Identifier}
 }
 
-const fromList = completeFromList((snippets as Completion[]).concat(builtins, macros))
+const fromList = completeWords((snippets as Completion[]).concat(builtins, macros))
 
 /// Completion source for Rust's keywords, built-in and prelude names,
 /// standard macros and snippets. It stays quiet inside strings and
